@@ -1,83 +1,85 @@
 <!DOCTYPE html>
-<html lange="es">
+<html>
 <head>
-    <meta charset="UTF.8" />
-    <title>Página Hola Mapa</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-<style>
-    #map {
-        width: 800px;
-        height: 500px;
+    <meta charset="utf-8" />
+    <title>Hola mapa</title>
+    <meta name="viewpoint" content="widnth=device-width, intial-scale=1.0"/>
+    <!-- Incluye la hoja de estilos de Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />  
+    <style>
+        /*Define el tamaño del contenedor del mapa */
+        #map {
+            width: 800px;
+            height: 500px;
         }
- </style>
- </head>
+    </style>
+</head>
 <body>
-  <h1><Hola mapa></h1>
+
+<!-- Título principal -->
+ <h1>Hola mapa</h1>
+
+<!-- Contenedor donde se renderiza el mapa -->
 <div id="map"></div>
+
+<!-- Incluye la librería de Leaflet -->
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 <script>
+    // Inicializa el mapa en el div "map" con concreto de la CDMX y un zoom de 13
     var map = L.map('map').setView([19.4326, -99.1332], 13);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    L. tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© OpenStreetMap contributors' 
-    }).addTo(map);
-</script>
-
-<script>
-L.marker([19.4326, -99.1332]).addTo(map)
-  .bindPopup('Centro de la CDMX')
-  .openPopup();
-
-L.marker([19.3467, -99.1617]).addTo(map)
-  .bindPopup('Coyoacán');
-
-
-
-
-
-  L.marker([19.352980, -99.282513]).addTo(map)
+    }).addTo (map)
+    //Agrega un marcador en e centro de la CDMX 
+    L.marker([19.4326, -99.1332]).addTo(map)
+   .bindPopup('Centro de la CDMX')
+   .openPopup();
+ //Segundo marcador: Coyoacán
+   L.marker([19.3467, -99.1617]).addTo(map)
+      .bindPopup('Coyoacán'); 
+ L.marker([19.352980, -99.282513]).addTo(map)
   .bindPopup('UAM Cuajimalpa');
 
-    L.marker([19.434905, -99.141350]).addTo(map)
+L.marker([19.434905, -99.141350]).addTo(map)
   .bindPopup('Palacio de Bellas Artes');
 
-    L.marker([19.300077, -99.102368]).addTo(map)
+L.marker([19.300077, -99.102368]).addTo(map)
   .bindPopup('UAM Xochimilco');
 
-    L.marker([19.435957, -99.139755]).addTo(map)
+L.marker([19.435957, -99.139755]).addTo(map)
   .bindPopup('Museo MUNAL');
 
-    L.marker([19.434300, -99.133460]).addTo(map)
+L.marker([19.434300, -99.133460]).addTo(map)
   .bindPopup('Catedral Metropolitana de la Ciudad de México');
-
-  // Define la capa vacía para las alcaldías
-var alcaldiasLayer = L.geoJSON(null, {
-    style: {
-        color: 'blue',
-        weight: 2,
-        fillOpacity: 0.1
-    },
-    onEachFeature: function (feature, layer) {
-        if (feature.properties && feature.properties.NOMGEO) {
-            layer.bindPopup('Alcaldía: ' + feature.properties.NOMGEO);
+  var alcaldiasLayer = L.geoJSON(null, {
+        style: {
+            color: 'green', 
+            weight: 2, 
+            fillopacity: 0.1
+        },
+        onEachFeature: function (feature, layer) {
+            if (feature.properties && feature.properties. NOMGEO) {
+             layer. bindPopup('Alcaldía: ' + feature.properties.NOMGEO);
+             }
         }
-    }
-});
-
-// Cargar el archivo GeoJSON (debe estar en la misma carpeta o cambiar la ruta)
-fetch('alcaldias.geojson')
-    .then(response => response.json())
-    .then(data => {
-        alcaldiasLayer.addData(data);
     });
 
-// Agregar control de capas para encender/apagar
-var overlayMaps = {
-    "Alcaldías CDMX": alcaldiasLayer
-};
-L.control.leyers(null, overlayMaps).addTo(map);
-</script>
+    fetch(' alcaldias.geojson')
+        .then(response => response. json())
+        .then(data => {
+            alcaldiasLayer. addData(data);
+        });
+
+    // Agregar control de capas para encender/apagar
+    var overlayMaps = {
+        "Alcaldías CDMX": alcaldiasLayer
+    };
+L.control. layers(null, overlayMaps).addTo(map);
+
+</script> 
 </body>
-</html>
+</HTML>
+
+
 
 
